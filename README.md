@@ -1,22 +1,21 @@
-# Abdulaziz in  --- > HAM group for physical therapy
+# Physical therapy scheduling API
 
+A team project for managing doctors, patients, appointments and therapy plans. I worked on doctor profiles, schedule rules, reports and booking logic. I also connected the OpenAI API to summarize patient answers.
 
-### my role here:
+## API map
 
-* I came up with the idea after a brainstorming session with my teammates
-* Drew a flow chart and played a huge part in planning the business aspect of the system
-* Discussed the relations between entities and the models needed
-* Was Mostly in charge of the following Models controllers & services & repositories:
-    *       Doctor & DoctorController & DoctorService & DoctorRepository
-    *       Schedule & ScheduleController & ScheduleService & ScheduleRepository
-    *       Report & ReportController & ReportService & ReportRepository
+Resource paths under `/api/v1/` include doctor, schedule, booking, patient, plan, report. See the [Java sources](./src/main/java) for HTTP methods and request models.
 
-And made contributing to the following:
+## Local setup
 
-*       Booking & BookingController & BookingService & BookingRepository
+Use JDK 17+, Maven and MySQL. Create an isolated database named `capstone_project3`. Set `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` in your shell. Override `SPRING_DATASOURCE_URL` for a different database host. Hibernate updates the schema at startup.
 
+From the repository root:
 
-* Connected the OpenAi Api to the system, to form a summary or description for the doctor based on the patient answers
-* Set the rules for the scheduling process by the doctor
-* Made the booking system
-* Tested Endpoints on postman to make sure methods were working correctly
+```sh
+cd .
+mvn test-compile
+mvn spring-boot:run
+```
+
+Use synthetic data only. The optional AI and file scanning features send information to external services. Configure OPENAI_API_KEY and VIRUSTOTAL_API_KEY only for approved test data. File scanning stops when no key is configured.

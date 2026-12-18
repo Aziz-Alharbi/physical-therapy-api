@@ -12,7 +12,8 @@ import java.util.Map;
 
 @Service
 public class VirusScanService {
-    private static final String VIRUSTOTAL_API_KEY = "";
+    @org.springframework.beans.factory.annotation.Value("${VIRUSTOTAL_API_KEY:}")
+    private String virusTotalApiKey;
     private static final String VIRUSTOTAL_URL = "https://www.virustotal.com/api/v3/files";
 
     private final WebClient webClient;
@@ -22,6 +23,9 @@ public class VirusScanService {
     }
 
     public boolean isFileClean(byte[] fileBytes, String filename) throws Exception {
+        if (virusTotalApiKey.isBlank()) {
+            throw new IllegalStateException("File scanning is not configured");
+        }
         if (fileBytes.length > 32 * 1024 * 1024) { // 32MB limit for free API
             throw new IllegalArgumentException("File too large for VirusTotal scan");
         }
@@ -35,7 +39,7 @@ public class VirusScanService {
         });
 
         Map<String, Object> response = webClient.post()
-                .header("x-apikey", VIRUSTOTAL_API_KEY)
+                .header("x-apikey", virusTotalApiKey)
                 .contentType(MediaType.MULTIPART_FORM_DATA)
                 .bodyValue(builder.build())
                 .retrieve()

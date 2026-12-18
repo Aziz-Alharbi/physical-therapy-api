@@ -89,10 +89,12 @@ public class DoctorService {
 
     // get all doctors based on slots
     public List<DoctorDTOout> getAvailableDoctors(ScheduleDTO scheduleDTO) {
-        return doctorRepository.findBySchedule_DateAndSchedule_Time(
+        return doctorRepository.findDistinctBySchedule_DateAndSchedule_Time(
                 scheduleDTO.getDate(),
                 scheduleDTO.getTime()
-        );
+        ).stream().map(doctor -> new DoctorDTOout(
+                doctor.getName(), doctor.getSex(), doctor.getSchedule()
+        )).toList();
     }
 
 

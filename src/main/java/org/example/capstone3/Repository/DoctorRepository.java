@@ -20,6 +20,6 @@ public interface DoctorRepository extends JpaRepository<Doctor, Integer> {
 
   //  List<Doctor> findBySchedule_DateAndSchedule_Time(LocalDate date, LocalTime time);
 
-    List<DoctorDTOout> findBySchedule_DateAndSchedule_Time(LocalDate date, LocalTime time);
+    List<Doctor> findDistinctBySchedule_DateAndSchedule_Time(LocalDate date, LocalTime time);
 
 }
